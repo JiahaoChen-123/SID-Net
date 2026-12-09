@@ -1,0 +1,6 @@
+# Core modules only need PyTorch; Ultralytics is optional (see docs/integration.md).
+torch>=2.0
+numpy>=1.24
+
+# Optional, for wiring the stages into a detector:
+# ultralytics>=8.3.0

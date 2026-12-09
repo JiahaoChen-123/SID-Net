@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "SID-Net: Structure-Aware and Instance-Decoupled Network for Dense SAR Ship Detection"
+authors:
+  - family-names: "Chen"
+    given-names: "Jiahao"
+version: 1.0.0
+date-released: "2026-12-09"
+license: MIT
+type: software
