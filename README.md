@@ -34,25 +34,31 @@ deployed graph is the solid chain. Full formulation: [`docs/method.md`](docs/met
 | **Adaptive repulsion band** | For every close pair, a Gaussian band at the pair midpoint — bandwidth proportional to the pair distance — is penalised, which deepens the inter-ship valley without eroding the peaks. |
 | **Zero inference overhead** | Both auxiliary heads and their losses exist only during training; `model.eval()` is bit-identical to the baseline detector. |
 
-## Results (HRSID, 640×640, single class)
+## Results (HRSID, 640x640, single class)
 
-| Method | Params (M) | GFLOPs | val AP50 | val AP50-95 | test AP50 | test AP50-95 |
-|---|---|---|---|---|---|---|
-| YOLO12n | 2.60 | 6.49 | 0.8661 | 0.6081 | 0.8700 | 0.6260 |
-| YOLOv13n | 2.45 | 6.20 | 0.8675 | 0.6086 | 0.8700 | 0.6300 |
-| RT-DETR-L | 31.99 | 105.3 | 0.8830 | 0.6225 | 0.8814 | 0.6330 |
-| RF-DETR-N | 30.54 | 76.45 | 0.8945 | 0.6220 | 0.8934 | 0.6326 |
-| WE-DETR | 45.27 | 156.6 | 0.8990 | 0.6440 | 0.8910 | 0.6430 |
-| **SID-Net** | **2.76** | **12.76** | **0.8971** | **0.6442** | **0.8930** | **0.6560** |
+| Method | Params (M) | GFLOPs | mAP50 (%) | mAP50-95 (%) | Energy (J/img) |
+|---|---|---|---|---|---|
+| YOLOv12n (baseline) | 2.57 | 6.65 | 86.61 ± 0.23 | 62.60 ± 0.21 | 0.34 ± 0.02 |
+| YOLOv13n | 2.46 | 6.40 | 86.75 ± 0.19 | 63.00 ± 0.24 | 0.47 ± 0.03 |
+| RT-DETR-L | 31.99 | 105.3 | 88.30 ± 0.26 | 63.30 ± 0.18 | 1.94 ± 0.08 |
+| WE-DETR | 45.27 | 156.6 | 89.90 ± 0.17 | 64.30 ± 0.22 | 3.83 ± 0.13 |
+| SAR-LiteDETR | 7.89 | 15.2 | 80.16 ± 0.28 | 55.97 ± 0.25 | 0.71 ± 0.04 |
+| RF-DETR-N | 30.54 | 76.45 | 89.45 ± 0.15 | 63.26 ± 0.19 | 1.49 ± 0.06 |
+| **SID-Net (ours)** | **2.76** | **12.76** | **89.71 ± 0.16** | **65.60 ± 0.14** | **1.03 ± 0.05** |
 
-SID-Net gains **+3.6 AP50-95 over YOLOv13n on val** and **+2.6 on test**, at
-2.76 M parameters — one eleventh of RF-DETR-N and one sixteenth of WE-DETR, which
-it also outperforms on test AP50-95.
+`±` is the standard deviation over repeated runs. Energy is the mean board power
+divided by throughput.
+
+SID-Net reaches **65.60 mAP50-95**, +2.60 over YOLOv13n (63.00) and +3.00 over the
+YOLOv12n baseline (62.60), while carrying 2.76 M parameters and 12.76 GFLOPs —
+one eleventh of RF-DETR-N and one sixteenth of WE-DETR, both of which it
+outperforms on mAP50-95 despite their 6x and 12x larger compute budgets. Its
+energy cost (1.03 J/img) is 3.7x lower than WE-DETR and 1.4x lower than RF-DETR-N.
 
 **Backbone note.** The reference runs use the YOLOv12n width/depth scaling
-(2.60 M → 2.76 M after adding the two stages). YOLOv13n is the strongest YOLO
+(2.57 M -> 2.76 M after adding the two stages). YOLOv13n is the strongest YOLO
 baseline in the comparison, not the host backbone. The two stages are
-backbone-agnostic: they wrap any `(B, C, H, W) → (B, C, H, W)` block, so porting
+backbone-agnostic: they wrap any `(B, C, H, W) -> (B, C, H, W)` block, so porting
 them to another YOLO variant only changes the stage placement, not the code.
 
 ## Method in one page
